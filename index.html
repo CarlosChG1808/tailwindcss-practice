@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>McDonald's East London - Food Delivery</title>
+    <!-- CDN de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    
+    <!-- HEADER / NAVEGACIÓN - RESPONSIVE CON FLEXBOX -->
+    <header class="flex flex-col md:flex-row items-center justify-between px-6 md:px-12 lg:px-20 py-6 md:py-8 lg:py-12 gap-4">
+        <!-- Logo -->
+        <div class="flex items-center">
+            <img src="./imagenes/logo.png" alt="Logo" class="w-40 md:w-48 lg:w-56 h-auto">
+        </div>
+        
+        <!-- Navegación - GRID para mejor organización -->
+        <nav class="hidden lg:grid grid-cols-4 gap-2 items-center">
+            <a href="#" class="text-base lg:text-lg font-medium text-black px-6 lg:px-8 py-2 hover:text-gray-600 text-center">Home</a>
+            <a href="#" class="text-base lg:text-lg font-medium text-black px-6 lg:px-8 py-2 hover:text-gray-600 text-center">Special Offers</a>
+            <a href="#" class="text-base lg:text-lg font-medium text-white bg-orange-500 rounded-full px-6 lg:px-8 py-2 hover:bg-orange-600 text-center">Restaurants</a>
+            <a href="#" class="text-base lg:text-lg font-medium text-black px-6 lg:px-8 py-2 hover:text-gray-600 text-center">Track Order</a>
+        </nav>
+        
+        <!-- Botón Login -->
+        <a href="#" class="bg-gray-900 text-white text-base lg:text-lg font-medium px-8 md:px-12 lg:px-14 py-3 lg:py-4 rounded-full hover:bg-gray-800">
+            Login/Signup
+        </a>
+    </header>
+
+    <main>
+        <!-- BANNER PRINCIPAL -->
+        <section class="relative w-11/12 mx-auto rounded-xl overflow-hidden">
+            <!-- Imagen de fondo con overlay oscuro -->
+            <div class="relative bg-cover bg-center rounded-xl" 
+                 style="background-image: url('./imagenes/hamburguer_principal.png');">
+                
+                <!-- Overlay oscuro -->
+                <div class="absolute inset-0 bg-gray-900 opacity-90 rounded-xl"></div>
+                
+                <!-- Contenido del banner -->
+                <div class="relative flex flex-col lg:flex-row justify-between items-center px-6 md:px-8 py-8 md:py-12 text-white">
+                    
+                    <!-- Lado izquierdo -->
+                    <div class="w-full lg:max-w-xl mt-8 lg:mt-44 mb-8 lg:mb-0">
+                        <p class="text-lg md:text-2xl opacity-80">I'm lovin' it!</p>
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold my-3 mr-5">McDonald's East London</h1>
+                        
+                        <!-- Cajas de información -->
+                        <div class="flex flex-col sm:flex-row gap-3 md:gap-4 mt-6 md:mt-8">
+                            <div class="flex items-center gap-3 md:gap-5 border-2 border-white rounded-full px-6 md:px-10 py-2 md:py-3 text-base md:text-2xl">
+                                <img src="./imagenes/icono_lista.png" alt="Icono" class="w-7 md:w-9 h-7 md:h-9 -ml-2">
+                                <span class="whitespace-nowrap">Minimum Order: 12 GBP</span>
+                            </div>
+                            <div class="flex items-center gap-3 md:gap-5 border-2 border-white rounded-full px-6 md:px-10 py-2 md:py-3 text-base md:text-2xl">
+                                <img src="./imagenes/icono_moto.png" alt="Icono" class="w-7 md:w-9 h-7 md:h-9 -ml-2">
+                                <span class="whitespace-nowrap">Delivery in 20-25 Minutes</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lado derecho - Imágenes -->
+                    <div class="relative w-full lg:w-auto flex justify-center lg:justify-end">
+                        <img src="./imagenes/hamburguer_principal.png" alt="Hamburguesa" class="w-64 md:w-80 lg:w-[650px] h-auto rounded-2xl">
+                        <img src="./imagenes/rating.png" alt="Rating" class="absolute w-24 md:w-36 top-40 md:top-56 -left-4 md:-left-14 h-32 md:h-44 rounded-2xl">
+                    </div>
+                </div>
+                
+                <!-- Horario (fuera del contenedor principal) -->
+                <div class="absolute top-8 md:top-16 left-0 bg-orange-500 rounded-r-xl px-6 md:px-12 py-2 md:py-3 text-base md:text-xl flex items-center gap-3 md:gap-4">
+                    <img src="./imagenes/icono_reloj.png" alt="Reloj" class="w-6 md:w-8 h-6 md:h-8 -ml-2">
+                    <span>Open until 3:00 AM</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE BÚSQUEDA - GRID RESPONSIVE -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center px-6 md:px-12 lg:px-20 py-8">
+            <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold">All Offers from McDonald's East London</h2>
+            
+            <div class="flex border-2 border-gray-300 rounded-full px-6 py-3 bg-white justify-self-end w-full md:w-auto md:min-w-[320px]">
+                <button class="flex items-center gap-3 bg-transparent w-full">
+                    <img src="./imagenes/icono_lupa.png" alt="Buscar" class="w-5 md:w-6 h-5 md:h-6">
+                    <input type="text" placeholder="Search from menu..." 
+                           class="bg-transparent text-sm md:text-base px-2 outline-none w-full placeholder:text-gray-500">
+                </button>
+            </div>
+        </section>
+
+        <!-- NAVEGACIÓN DE OFERTAS - FLEX RESPONSIVE -->
+        <nav class="bg-orange-500 text-white flex items-center gap-3 md:gap-6 lg:gap-10 px-4 md:px-8 lg:px-12 py-4 md:py-5 lg:py-6 text-xs md:text-base lg:text-lg overflow-x-auto">
+            <a href="#" class="bg-gray-900 px-5 md:px-8 py-2 rounded-full hover:bg-gray-800 whitespace-nowrap flex-shrink-0">Offers</a>
+            <a href="#" class="hover:text-gray-200 whitespace-nowrap flex-shrink-0">Burgers</a>
+            <a href="#" class="hover:text-gray-200 whitespace-nowrap flex-shrink-0">Fries</a>
+            <a href="#" class="hover:text-gray-200 whitespace-nowrap flex-shrink-0">Snacks</a>
+            <a href="#" class="hover:text-gray-200 whitespace-nowrap flex-shrink-0">Salads</a>
+            <a href="#" class="hover:text-gray-200 whitespace-nowrap flex-shrink-0">Cold drinks</a>
+            <a href="#" class="hover:text-gray-200 whitespace-nowrap flex-shrink-0">Happy Meal®</a>
+            <a href="#" class="hover:text-gray-200 whitespace-nowrap flex-shrink-0">Desserts</a>
+            <a href="#" class="hover:text-gray-200 whitespace-nowrap flex-shrink-0">Hot drinks</a>
+            <a href="#" class="hover:text-gray-200 whitespace-nowrap flex-shrink-0">Sauces</a>
+            <a href="#" class="hover:text-gray-200 whitespace-nowrap flex-shrink-0">Orbit®</a>
+        </nav>
+
+        <!-- BANNER DE OFERTAS - GRID RESPONSIVE -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 px-6 md:px-12 lg:px-20 py-8 mt-4">
+            <!-- Tarjeta 1 -->
+            <article class="relative w-full overflow-hidden rounded-xl">
+                <div class="absolute top-0 right-0 bg-black text-white px-4 py-4 md:py-5 rounded-bl-xl font-bold text-base md:text-lg z-20">
+                    -20%
+                </div>
+                <img src="./imagenes/descuento1.png" alt="First Order Discount" class="w-full h-64 md:h-72 lg:h-80 object-cover rounded-xl">
+                <div class="absolute bottom-4 md:bottom-6 left-4 md:left-6 text-white z-10">
+                    <p class="text-base md:text-lg text-orange-500 font-medium mb-1">McDonald's East London</p>
+                    <h3 class="text-2xl md:text-3xl font-bold leading-tight">First Order<br>Discount</h3>
+                </div>
+            </article>
+
+            <!-- Tarjeta 2 -->
+            <article class="relative w-full overflow-hidden rounded-xl">
+                <div class="absolute top-0 right-0 bg-black text-white px-4 py-4 md:py-5 rounded-bl-xl font-bold text-base md:text-lg z-20">
+                    -20%
+                </div>
+                <img src="./imagenes/descuento2.png" alt="Vegan Discount" class="w-full h-64 md:h-72 lg:h-80 object-cover rounded-xl">
+                <div class="absolute bottom-4 md:bottom-6 left-4 md:left-6 text-white z-10">
+                    <p class="text-base md:text-lg text-orange-500 font-medium mb-1">McDonald's East London</p>
+                    <h3 class="text-2xl md:text-3xl font-bold leading-tight">Vegan<br>Discount</h3>
+                </div>
+            </article>
+
+            <!-- Tarjeta 3 -->
+            <article class="relative w-full overflow-hidden rounded-xl">
+                <div class="absolute top-0 right-0 bg-black text-white px-4 py-4 md:py-5 rounded-bl-xl font-bold text-base md:text-lg z-20">
+                    -100%
+                </div>
+                <img src="./imagenes/descuento3.png" alt="Free Ice Cream" class="w-full h-64 md:h-72 lg:h-80 object-cover rounded-xl">
+                <div class="absolute bottom-4 md:bottom-6 left-4 md:left-6 text-white z-10">
+                    <p class="text-base md:text-lg text-orange-500 font-medium mb-1">McDonald's East London</p>
+                    <h3 class="text-2xl md:text-3xl font-bold leading-tight">Free ice Cream<br>Offer</h3>
+                </div>
+            </article>
+        </section>
+
+        <!-- SECCIÓN DE HAMBURGUESAS - GRID RESPONSIVE -->
+        <section class="px-6 md:px-12 lg:px-20 py-8 mt-8">
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 md:mb-8">Burgers</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                
+                <!-- Tarjeta de producto 1 -->
+                <article class="flex items-center bg-white rounded-2xl p-4 md:p-5 drop-shadow-2xl hover:shadow-2xl border border-gray-100 transition-shadow">
+                    <div class="flex flex-col gap-4 md:gap-6 w-1/2 pr-3 md:pr-4">
+                        <h3 class="text-lg md:text-xl lg:text-2xl font-bold leading-tight">Royal Cheese Burger with extra Fries</h3>
+                        <p class="text-sm md:text-base lg:text-lg text-gray-600">1 McChicken™, 1 Big Mac™, 1 Royal Cheeseburger, 3 medium</p>
+                        <span class="text-xl md:text-2xl font-bold">GBP 23.10</span>
+                    </div>
+                    <div class="relative w-1/2 flex-shrink-0">
+                        <img src="./imagenes/hamburguer/hamburguer1.png" alt="Hamburguesa" 
+                             class="w-full h-auto object-contain">
+                        <div class="absolute bottom-0 right-0">
+                            <img src="./imagenes/fondoañadir.png" alt="añadirfondo" class="bottom-0 right-0 w-12 md:w-14 h-12 md:h-14 object-contain opacity-90">
+                        </div>
+                        <!-- Botón con fondo blanco semi-transparente -->
+                        <div class="absolute bottom-0 right-0 w-12 md:w-14 h-12 md:h-14 flex items-center justify-center cursor-pointer hover:bg-white transition-all shadow-md">
+                            <img src="./imagenes/icono_añadir.png" alt="Añadir" class="absolute w-6 md:w-8 h-auto bg-white/30 backdrop-blur-[1px]">
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 2 -->
+                <article class="flex items-center bg-white rounded-2xl p-4 md:p-5 drop-shadow-2xl hover:shadow-2xl border border-gray-100 transition-shadow">
+                    <div class="flex flex-col gap-4 md:gap-6 w-1/2 pr-3 md:pr-4">
+                        <h3 class="text-lg md:text-xl lg:text-2xl font-bold leading-tight">The classics for 3</h3>
+                        <p class="text-sm md:text-base lg:text-lg text-gray-600">1 McChicken™, 1 Big Mac™, 1 Royal Cheeseburger, 3 medium</p>
+                        <span class="text-xl md:text-2xl font-bold">GBP 23.10</span>
+                    </div>
+                    <div class="relative w-1/2 flex-shrink-0">
+                        <img src="./imagenes/hamburguer/hamburguer1.png" alt="Hamburguesa" 
+                             class="w-full h-auto object-contain">
+                        <div class="absolute bottom-0 right-0 bg-white/80 backdrop-blur-sm rounded-full w-12 md:w-14 h-12 md:h-14 flex items-center justify-center cursor-pointer hover:bg-white transition-all shadow-md">
+                            <img src="./imagenes/icono_añadir.png" alt="Añadir" class="w-6 md:w-8 h-auto">
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 3 -->
+                <article class="flex items-center bg-white rounded-2xl p-4 md:p-5 drop-shadow-2xl hover:shadow-2xl border border-gray-100 transition-shadow">
+                    <div class="flex flex-col gap-4 md:gap-6 w-1/2 pr-3 md:pr-4">
+                        <h3 class="text-lg md:text-xl lg:text-2xl font-bold leading-tight">Big Mac Combo</h3>
+                        <p class="text-sm md:text-base lg:text-lg text-gray-600">1 McChicken™, 1 Big Mac™, 1 Royal Cheeseburger, 3 medium</p>
+                        <span class="text-xl md:text-2xl font-bold">GBP 23.10</span>
+                    </div>
+                    <div class="relative w-1/2 flex-shrink-0">
+                        <img src="./imagenes/hamburguer/hamburguer1.png" alt="Hamburguesa" 
+                             class="w-full h-auto object-contain">
+                        <div class="absolute bottom-0 right-0 bg-white/80 backdrop-blur-sm rounded-full w-12 md:w-14 h-12 md:h-14 flex items-center justify-center cursor-pointer hover:bg-white transition-all shadow-md">
+                            <img src="./imagenes/icono_añadir.png" alt="Añadir" class="w-6 md:w-8 h-auto">
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 4 -->
+                <article class="flex items-center bg-white rounded-2xl p-4 md:p-5 drop-shadow-2xl hover:shadow-2xl border border-gray-100 transition-shadow">
+                    <div class="flex flex-col gap-4 md:gap-6 w-1/2 pr-3 md:pr-4">
+                        <h3 class="text-lg md:text-xl lg:text-2xl font-bold leading-tight">Quarter Pounder Deluxe</h3>
+                        <p class="text-sm md:text-base lg:text-lg text-gray-600">1 McChicken™, 1 Big Mac™, 1 Royal Cheeseburger, 3 medium</p>
+                        <span class="text-xl md:text-2xl font-bold">GBP 23.10</span>
+                    </div>
+                    <div class="relative w-1/2 flex-shrink-0">
+                        <img src="./imagenes/hamburguer/hamburguer1.png" alt="Hamburguesa" 
+                             class="w-full h-auto object-contain">
+                        <div class="absolute bottom-0 right-0 bg-white/80 backdrop-blur-sm rounded-full w-12 md:w-14 h-12 md:h-14 flex items-center justify-center cursor-pointer hover:bg-white transition-all shadow-md">
+                            <img src="./imagenes/icono_añadir.png" alt="Añadir" class="w-6 md:w-8 h-auto">
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 5 -->
+                <article class="flex items-center bg-white rounded-2xl p-4 md:p-5 drop-shadow-2xl hover:shadow-2xl border border-gray-100 transition-shadow">
+                    <div class="flex flex-col gap-4 md:gap-6 w-1/2 pr-3 md:pr-4">
+                        <h3 class="text-lg md:text-xl lg:text-2xl font-bold leading-tight">McChicken Special</h3>
+                        <p class="text-sm md:text-base lg:text-lg text-gray-600">1 McChicken™, 1 Big Mac™, 1 Royal Cheeseburger, 3 medium</p>
+                        <span class="text-xl md:text-2xl font-bold">GBP 23.10</span>
+                    </div>
+                    <div class="relative w-1/2 flex-shrink-0">
+                        <img src="./imagenes/hamburguer/hamburguer1.png" alt="Hamburguesa" 
+                             class="w-full h-auto object-contain">
+                        <div class="absolute bottom-0 right-0 bg-white/80 backdrop-blur-sm rounded-full w-12 md:w-14 h-12 md:h-14 flex items-center justify-center cursor-pointer hover:bg-white transition-all shadow-md">
+                            <img src="./imagenes/icono_añadir.png" alt="Añadir" class="w-6 md:w-8 h-auto">
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 6 -->
+                <article class="flex items-center bg-white rounded-2xl p-4 md:p-5 drop-shadow-2xl hover:shadow-2xl border border-gray-100 transition-shadow">
+                    <div class="flex flex-col gap-4 md:gap-6 w-1/2 pr-3 md:pr-4">
+                        <h3 class="text-lg md:text-xl lg:text-2xl font-bold leading-tight">Double Cheeseburger</h3>
+                        <p class="text-sm md:text-base lg:text-lg text-gray-600">1 McChicken™, 1 Big Mac™, 1 Royal Cheeseburger, 3 medium</p>
+                        <span class="text-xl md:text-2xl font-bold">GBP 23.10</span>
+                    </div>
+                    <div class="relative w-1/2 flex-shrink-0">
+                        <img src="./imagenes/hamburguer/hamburguer1.png" alt="Hamburguesa" 
+                             class="w-full h-auto object-contain">
+                        <div class="absolute bottom-0 right-0 bg-white/80 backdrop-blur-sm rounded-full w-12 md:w-14 h-12 md:h-14 flex items-center justify-center cursor-pointer hover:bg-white transition-all shadow-md">
+                            <img src="./imagenes/icono_añadir.png" alt="Añadir" class="w-6 md:w-8 h-auto">
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE PAPAS FRITAS - GRID RESPONSIVE -->
+        <section class="px-6 md:px-12 lg:px-20 py-8 mt-12">
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 md:mb-8 text-orange-500">Fries</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                
+                <article class="flex items-center bg-white rounded-2xl p-4 md:p-5 drop-shadow-2xl hover:shadow-2xl border border-gray-100 transition-shadow">
+                    <div class="flex flex-col gap-4 md:gap-6 w-1/2 pr-3 md:pr-4">
+                        <h3 class="text-lg md:text-xl lg:text-2xl font-bold leading-tight">Large Fries</h3>
+                        <p class="text-sm md:text-base lg:text-lg text-gray-600">Crispy golden fries, perfectly salted</p>
+                        <span class="text-xl md:text-2xl font-bold">GBP 4.50</span>
+                    </div>
+                    <div class="relative w-1/2 flex-shrink-0">
+                        <img src="./imagenes/papas1.png" alt="Papas" 
+                             class="w-full h-auto object-contain">
+                        <div class="absolute bottom-0 right-0">
+                            <img src="./imagenes/fondoañadir.png" alt="añadirfondo" class="bottom-0 right-0 w-12 md:w-14 h-12 md:h-14 object-contain opacity-90">
+                        </div>
+                        <!-- Botón con fondo blanco semi-transparente -->
+                        <div class="absolute bottom-0 right-0 w-12 md:w-14 h-12 md:h-14 flex items-center justify-center cursor-pointer hover:bg-white transition-all shadow-md">
+                            <img src="./imagenes/icono_añadir.png" alt="Añadir" class="absolute w-6 md:w-8 h-auto bg-white/30 backdrop-blur-[1px]">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="flex items-center bg-white rounded-2xl p-4 md:p-5 drop-shadow-2xl hover:shadow-2xl border border-gray-100 transition-shadow">
+                    <div class="flex flex-col gap-4 md:gap-6 w-1/2 pr-3 md:pr-4">
+                        <h3 class="text-lg md:text-xl lg:text-2xl font-bold leading-tight">Medium Fries</h3>
+                        <p class="text-sm md:text-base lg:text-lg text-gray-600">Crispy golden fries, perfectly salted</p>
+                        <span class="text-xl md:text-2xl font-bold">GBP 3.50</span>
+                    </div>
+                    <div class="relative w-1/2 flex-shrink-0">
+                        <img src="./imagenes/papas1.png" alt="Papas" 
+                             class="w-full h-auto object-contain">
+                        <div class="absolute bottom-0 right-0 bg-white/80 backdrop-blur-sm rounded-full w-12 md:w-14 h-12 md:h-14 flex items-center justify-center cursor-pointer hover:bg-white transition-all shadow-md">
+                            <img src="./imagenes/icono_añadir.png" alt="Añadir" class="w-6 md:w-8 h-auto">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="flex items-center bg-white rounded-2xl p-4 md:p-5 drop-shadow-2xl hover:shadow-2xl border border-gray-100 transition-shadow">
+                    <div class="flex flex-col gap-4 md:gap-6 w-1/2 pr-3 md:pr-4">
+                        <h3 class="text-lg md:text-xl lg:text-2xl font-bold leading-tight">Small Fries</h3>
+                        <p class="text-sm md:text-base lg:text-lg text-gray-600">Crispy golden fries, perfectly salted</p>
+                        <span class="text-xl md:text-2xl font-bold">GBP 2.50</span>
+                    </div>
+                    <div class="relative w-1/2 flex-shrink-0">
+                        <img src="./imagenes/papas1.png" alt="Papas" 
+                             class="w-full h-auto object-contain">
+                        <div class="absolute bottom-0 right-0 bg-white/80 backdrop-blur-sm rounded-full w-12 md:w-14 h-12 md:h-14 flex items-center justify-center cursor-pointer hover:bg-white transition-all shadow-md">
+                            <img src="./imagenes/icono_añadir.png" alt="Añadir" class="w-6 md:w-8 h-auto">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="flex items-center bg-white rounded-2xl p-4 md:p-5 drop-shadow-2xl hover:shadow-2xl border border-gray-100 transition-shadow">
+                    <div class="flex flex-col gap-4 md:gap-6 w-1/2 pr-3 md:pr-4">
+                        <h3 class="text-lg md:text-xl lg:text-2xl font-bold leading-tight">Cheese Fries</h3>
+                        <p class="text-sm md:text-base lg:text-lg text-gray-600">Golden fries topped with melted cheese</p>
+                        <span class="text-xl md:text-2xl font-bold">GBP 5.50</span>
+                    </div>
+                    <div class="relative w-1/2 flex-shrink-0">
+                        <img src="./imagenes/papas1.png" alt="Papas" 
+                             class="w-full h-auto object-contain">
+                        <div class="absolute bottom-0 right-0 bg-white/80 backdrop-blur-sm rounded-full w-12 md:w-14 h-12 md:h-14 flex items-center justify-center cursor-pointer hover:bg-white transition-all shadow-md">
+                            <img src="./imagenes/icono_añadir.png" alt="Añadir" class="w-6 md:w-8 h-auto">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="flex items-center bg-white rounded-2xl p-4 md:p-5 drop-shadow-2xl hover:shadow-2xl border border-gray-100 transition-shadow">
+                    <div class="flex flex-col gap-4 md:gap-6 w-1/2 pr-3 md:pr-4">
+                        <h3 class="text-lg md:text-xl lg:text-2xl font-bold leading-tight">Loaded Fries</h3>
+                        <p class="text-sm md:text-base lg:text-lg text-gray-600">Fries with bacon, cheese and jalapeños</p>
+                        <span class="text-xl md:text-2xl font-bold">GBP 6.50</span>
+                    </div>
+                    <div class="relative w-1/2 flex-shrink-0">
+                        <img src="./imagenes/papas2.png" alt="Papas" 
+                             class="w-full h-auto object-contain">
+                        <div class="absolute bottom-0 right-0 bg-white/80 backdrop-blur-sm rounded-full w-12 md:w-14 h-12 md:h-14 flex items-center justify-center cursor-pointer hover:bg-white transition-all shadow-md">
+                            <img src="./imagenes/icono_añadir.png" alt="Añadir" class="w-6 md:w-8 h-auto">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="flex items-center bg-white rounded-2xl p-4 md:p-5 drop-shadow-2xl hover:shadow-2xl border border-gray-100 transition-shadow">
+                    <div class="flex flex-col gap-4 md:gap-6 w-1/2 pr-3 md:pr-4">
+                        <h3 class="text-lg md:text-xl lg:text-2xl font-bold leading-tight">Sweet Potato Fries</h3>
+                        <p class="text-sm md:text-base lg:text-lg text-gray-600">Crispy sweet potato fries</p>
+                        <span class="text-xl md:text-2xl font-bold">GBP 4.99</span>
+                    </div>
+                    <div class="relative w-1/2 flex-shrink-0">
+                        <img src="./imagenes/papas3.png" alt="Papas" 
+                             class="w-full h-auto object-contain">
+                        <div class="absolute bottom-0 right-0 bg-white/80 backdrop-blur-sm rounded-full w-12 md:w-14 h-12 md:h-14 flex items-center justify-center cursor-pointer hover:bg-white transition-all shadow-md">
+                            <img src="./imagenes/icono_añadir.png" alt="Añadir" class="w-6 md:w-8 h-auto">
+                        </div>
+                    </div>
+                </article>
+                
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE BEBIDAS FRÍAS - GRID RESPONSIVE -->
+        <section class="px-6 md:px-12 lg:px-20 py-8 mt-12 mb-16">
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 md:mb-8 text-orange-500">Cold Drinks</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                
+                <article class="flex items-center bg-white rounded-2xl p-4 md:p-5 drop-shadow-2xl hover:shadow-2xl border border-gray-100 transition-shadow">
+                    <div class="flex flex-col gap-4 md:gap-6 w-1/2 pr-3 md:pr-4">
+                        <h3 class="text-lg md:text-xl lg:text-2xl font-bold leading-tight">Coca-Cola Large</h3>
+                        <p class="text-sm md:text-base lg:text-lg text-gray-600">Refreshing Coca-Cola</p>
+                        <span class="text-xl md:text-2xl font-bold">GBP 3.00</span>
+                    </div>
+                    <div class="relative w-1/2 flex-shrink-0">
+                        <img src="./imagenes/drink.png" alt="Bebida" 
+                             class="w-full h-auto object-contain">
+                        <div class="absolute bottom-0 right-0 bg-white/80 backdrop-blur-sm rounded-full w-12 md:w-14 h-12 md:h-14 flex items-center justify-center cursor-pointer hover:bg-white transition-all shadow-md">
+                            <img src="./imagenes/icono_añadir.png" alt="Añadir" class="w-6 md:w-8 h-auto">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="flex items-center bg-white rounded-2xl p-4 md:p-5 drop-shadow-2xl hover:shadow-2xl border border-gray-100 transition-shadow">
+                    <div class="flex flex-col gap-4 md:gap-6 w-1/2 pr-3 md:pr-4">
+                        <h3 class="text-lg md:text-xl lg:text-2xl font-bold leading-tight">Sprite Medium</h3>
+                        <p class="text-sm md:text-base lg:text-lg text-gray-600">Cool and crisp Sprite</p>
+                        <span class="text-xl md:text-2xl font-bold">GBP 2.50</span>
+                    </div>
+                    <div class="relative w-1/2 flex-shrink-0">
+                        <img src="./imagenes/drink.png" alt="Bebida" 
+                             class="w-full h-auto object-contain">
+                        <div class="absolute bottom-0 right-0 bg-white/80 backdrop-blur-sm rounded-full w-12 md:w-14 h-12 md:h-14 flex items-center justify-center cursor-pointer hover:bg-white transition-all shadow-md">
+                            <img src="./imagenes/icono_añadir.png" alt="Añadir" class="w-6 md:w-8 h-auto">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="flex items-center bg-white rounded-2xl p-4 md:p-5 drop-shadow-2xl hover:shadow-2xl border border-gray-100 transition-shadow">
+                    <div class="flex flex-col gap-4 md:gap-6 w-1/2 pr-3 md:pr-4">
+                        <h3 class="text-lg md:text-xl lg:text-2xl font-bold leading-tight">Fanta Orange</h3>
+                        <p class="text-sm md:text-base lg:text-lg text-gray-600">Sweet orange Fanta</p>
+                        <span class="text-xl md:text-2xl font-bold">GBP 2.50</span>
+                    </div>
+                    <div class="relative w-1/2 flex-shrink-0">
+                        <img src="./imagenes/drink.png" alt="Bebida" 
+                             class="w-full h-auto object-contain">
+                        <div class="absolute bottom-0 right-0 bg-white/80 backdrop-blur-sm rounded-full w-12 md:w-14 h-12 md:h-14 flex items-center justify-center cursor-pointer hover:bg-white transition-all shadow-md">
+                            <img src="./imagenes/icono_añadir.png" alt="Añadir" class="w-6 md:w-8 h-auto">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="flex items-center bg-white rounded-2xl p-4 md:p-5 drop-shadow-2xl hover:shadow-2xl border border-gray-100 transition-shadow">
+                    <div class="flex flex-col gap-4 md:gap-6 w-1/2 pr-3 md:pr-4">
+                        <h3 class="text-lg md:text-xl lg:text-2xl font-bold leading-tight">Iced Tea</h3>
+                        <p class="text-sm md:text-base lg:text-lg text-gray-600">Refreshing iced tea with lemon</p>
+                        <span class="text-xl md:text-2xl font-bold">GBP 2.75</span>
+                    </div>
+                    <div class="relative w-1/2 flex-shrink-0">
+                        <img src="./imagenes/drink.png" alt="Bebida" 
+                             class="w-full h-auto object-contain">
+                        <div class="absolute bottom-0 right-0 bg-white/80 backdrop-blur-sm rounded-full w-12 md:w-14 h-12 md:h-14 flex items-center justify-center cursor-pointer hover:bg-white transition-all shadow-md">
+                            <img src="./imagenes/icono_añadir.png" alt="Añadir" class="w-6 md:w-8 h-auto">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="flex items-center bg-white rounded-2xl p-4 md:p-5 drop-shadow-2xl hover:shadow-2xl border border-gray-100 transition-shadow">
+                    <div class="flex flex-col gap-4 md:gap-6 w-1/2 pr-3 md:pr-4">
+                        <h3 class="text-lg md:text-xl lg:text-2xl font-bold leading-tight">Orange Juice</h3>
+                        <p class="text-sm md:text-base lg:text-lg text-gray-600">Fresh squeezed orange juice</p>
+                        <span class="text-xl md:text-2xl font-bold">GBP 3.25</span>
+                    </div>
+                    <div class="relative w-1/2 flex-shrink-0">
+                        <img src="./imagenes/drink.png" alt="Bebida" 
+                             class="w-full h-auto object-contain">
+                        <div class="absolute bottom-0 right-0 bg-white/80 backdrop-blur-sm rounded-full w-12 md:w-14 h-12 md:h-14 flex items-center justify-center cursor-pointer hover:bg-white transition-all shadow-md">
+                            <img src="./imagenes/icono_añadir.png" alt="Añadir" class="w-6 md:w-8 h-auto">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="flex items-center bg-white rounded-2xl p-4 md:p-5 drop-shadow-2xl hover:shadow-2xl border border-gray-100 transition-shadow">
+                    <div class="flex flex-col gap-4 md:gap-6 w-1/2 pr-3 md:pr-4">
+                        <h3 class="text-lg md:text-xl lg:text-2xl font-bold leading-tight">Milkshake</h3>
+                        <p class="text-sm md:text-base lg:text-lg text-gray-600">Creamy vanilla milkshake</p>
+                        <span class="text-xl md:text-2xl font-bold">GBP 4.00</span>
+                    </div>
+                    <div class="relative w-1/2 flex-shrink-0">
+                        <img src="./imagenes/drink.png" alt="Bebida" 
+                             class="w-full h-auto object-contain">
+                        <div class="absolute bottom-0 right-0 bg-white/80 backdrop-blur-sm rounded-full w-12 md:w-14 h-12 md:h-14 flex items-center justify-center cursor-pointer hover:bg-white transition-all shadow-md">
+                            <img src="./imagenes/icono_añadir.png" alt="Añadir" class="w-6 md:w-8 h-auto">
+                        </div>
+                    </div>
+                </article>
+                
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
